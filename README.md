@@ -14,6 +14,7 @@ A console-based Train Ticket Reservation System implemented in **C++**, demonstr
 - [How to Use](#how-to-use)
 - [Known Limitations](#known-limitations)
 - [Author](#author)
+- [License](#license)
 
 ---
 
@@ -62,10 +63,12 @@ This system simulates a real-world train ticket booking experience through a com
 ## Project Structure
 
 ```
-train-ticket-system/
+train-ticket-reservation-system/
 │
 ├── main.cpp          # Full source code
-└── README.md         # Project documentation
+├── README.md         # Project documentation
+├── CONTRIBUTING.md   # Contribution guidelines
+└── LICENSE           # MIT License
 ```
 
 ---
@@ -141,7 +144,7 @@ Password: adminpass
 
 ## Author
 
-**Ishmam**
+**Ishmam Ahmed**
 BSc in Computer Science & Engineering
 East West University
 
@@ -153,3 +156,9 @@ This project was built as part of a **Data Structures** course to demonstrate pr
 - Linked Lists (dynamic data management)
 - Stacks (LIFO access patterns)
 - Queues (FIFO scheduling)
+
+---
+
+## License
+
+Released under the [MIT License](LICENSE).
