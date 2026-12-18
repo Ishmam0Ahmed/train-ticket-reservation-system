@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Train Ticket Reservation System in C++, by Ishmam Ahmed</title>
+  <meta name="description" content="A C++ console reservation system built on linked lists, stacks and queues, compiled to WebAssembly so it runs in your browser. Made by Ishmam Ahmed.">
+  <meta name="author" content="Ishmam Ahmed">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2310171f'/%3E%3Cpath d='M8 22h16M10 26l3-4m9 4-3-4M11 7h10a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H11a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2zm-2 7h14' stroke='%23f2b24a' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&family=Overpass+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="web/css/style.css">
+</head>
+<body>
+  <header class="top">
+    <span class="brand">Train Ticket Reservation System</span>
+    <nav>
+      <span>Made by <a href="https://github.com/Ishmam0Ahmed">Ishmam Ahmed</a></span>
+      <a href="https://github.com/Ishmam0Ahmed/train-ticket-reservation-system">Source code</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="intro">
+      <h1>Book a train in a C++ program, right here.</h1>
+      <p>This is my Data Structures course project, a console booking system built on a linked list, stacks and a queue. The original <code>main.cpp</code> is compiled to WebAssembly, so the same program you would run in a terminal runs in this page.</p>
+    </section>
+
+    <div class="layout">
+      <section class="terminal" aria-label="Program console">
+        <div class="term-bar">
+          <span class="term-title">main.cpp</span>
+          <span class="term-status" id="status">Loading…</span>
+          <button type="button" class="restart" id="restart">Restart</button>
+        </div>
+        <div class="screen" id="screen" tabindex="-1">
+          <pre id="out" aria-live="polite"></pre>
+          <form class="prompt" id="prompt" autocomplete="off">
+            <label class="sr-only" for="line">Type your input and press Enter</label>
+            <input id="line" spellcheck="false" autocapitalize="off" enterkeyhint="send" disabled>
+          </form>
+        </div>
+      </section>
+
+      <aside class="guide">
+        <h2>Try a booking</h2>
+        <ol>
+          <li>Choose <kbd>2</kbd> to log in as admin with <kbd>admin</kbd> and <kbd>adminpass</kbd>.</li>
+          <li>Choose <kbd>5</kbd> to add a passenger account, for example <kbd>rahim</kbd> with <kbd>pass1</kbd>.</li>
+          <li>Choose <kbd>6</kbd> to log out, then <kbd>1</kbd> to log in as that passenger.</li>
+          <li>Reserve seats on train <kbd>101</kbd>, then check your journey history with <kbd>3</kbd>.</li>
+        </ol>
+        <p class="note">Menus expect numbers. Typing letters at a number prompt makes the original program loop forever, so the page stops it and offers a restart.</p>
+
+        <h2>Where the data lives</h2>
+        <dl class="ds">
+          <div><dt>Linked list</dt><dd>Train records, so trains can be added and deleted without a fixed size.</dd></div>
+          <div><dt>Stack</dt><dd>Each passenger's journey history, newest trip first.</dd></div>
+          <div><dt>Queue</dt><dd>Reservation requests that wait when a train is full, served in order.</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <p>Built with C++ and compiled with the WASI SDK. Made by <a href="https://github.com/Ishmam0Ahmed">Ishmam Ahmed</a>, East West University.</p>
+  </footer>
+
+  <script type="module" src="web/js/app.js"></script>
+</body>
+</html>

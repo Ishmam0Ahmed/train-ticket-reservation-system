@@ -2,6 +2,10 @@
 
 A console-based Train Ticket Reservation System implemented in **C++**, demonstrating core **Data Structures** concepts including Linked Lists, Stacks, and Queues — built as part of a Data Structures & Algorithms course project.
 
+### ▶️ [Try it live in your browser](https://ishmam0ahmed.github.io/train-ticket-reservation-system/)
+
+The unmodified `main.cpp` is compiled to WebAssembly, so the live page runs the same program you would run in a terminal. No install needed.
+
 ---
 
 ## 📌 Table of Contents
@@ -11,6 +15,7 @@ A console-based Train Ticket Reservation System implemented in **C++**, demonstr
 - [Features](#features)
 - [Project Structure](#project-structure)
 - [Getting Started](#getting-started)
+- [Running in the Browser](#running-in-the-browser)
 - [How to Use](#how-to-use)
 - [Known Limitations](#known-limitations)
 - [Author](#author)
@@ -66,6 +71,9 @@ This system simulates a real-world train ticket booking experience through a com
 train-ticket-reservation-system/
 │
 ├── main.cpp          # Full source code
+├── index.html        # Live demo page (GitHub Pages)
+├── web/              # Demo assets: train.wasm, runtime.js, app.js, style.css
+├── wasm/             # build.sh and the small helper used to build train.wasm
 ├── README.md         # Project documentation
 ├── CONTRIBUTING.md   # Contribution guidelines
 └── LICENSE           # MIT License
@@ -98,6 +106,22 @@ train_system.exe
 ```bash
 cl main.cpp /Fe:train_system.exe
 train_system.exe
+```
+
+---
+
+## Running in the Browser
+
+The [live demo](https://ishmam0ahmed.github.io/train-ticket-reservation-system/) runs `main.cpp` without changing a line of it:
+
+1. `main.cpp` is compiled to WebAssembly with the [WASI SDK](https://github.com/WebAssembly/wasi-sdk), the same way `g++` builds a native program.
+2. A console program waits at every `cin` until the user presses Enter, but a web page cannot stop and wait. Binaryen's Asyncify pass rewrites `train.wasm` so `web/js/runtime.js` can pause the program at each read and resume it once a line is typed.
+3. `runtime.js` provides the few system calls the program needs (reading from the keyboard, printing to the screen), and `app.js` draws the console.
+
+To rebuild `web/train.wasm`:
+
+```bash
+WASI_SDK=/path/to/wasi-sdk-25.0 WASM_OPT=/path/to/wasm-opt ./wasm/build.sh
 ```
 
 ---
@@ -139,6 +163,7 @@ Password: adminpass
 - Maximum of 100 registered passengers (fixed array)
 - Admin credentials are hardcoded (`admin` / `adminpass`)
 - Single-word usernames only (no spaces supported)
+- Typing letters where a menu expects a number puts `cin` into a fail state and the menu loops forever; the browser demo detects this and offers a restart
 
 ---
 
